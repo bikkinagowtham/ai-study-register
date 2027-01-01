@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand">Student Registration</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        {% if has_result %}
+        <a href="{{ url_for('result') }}">Result</a>
+        {% endif %}
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+      <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Register Now</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container page-main">
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">B.Tech CSE Mini Project · Python &amp; Flask</p>
+        <h1 class="hero-title">Student Registration System</h1>
+        <p class="hero-description">
+          A clean, beginner-friendly web portal that lets students submit their personal
+          and academic details through a validated registration form and instantly review
+          their confirmation summary.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Register Now</a>
+          <a href="{{ url_for('about') }}" class="btn btn-secondary">About Project</a>
+        </div>
+        <div class="meta-row">
+          <span>In-memory storage</span>
+          <span aria-hidden="true">·</span>
+          <span>Server-side validation</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ total_registered }} registered this session</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2 class="card-heading">Registration Checklist</h2>
+        <p class="card-subtext">Complete the form in under a minute with these details:</p>
+        <ul class="checklist">
+          <li>
+            <span class="check-index">01</span>
+            <div>
+              <strong>Student Identity</strong>
+              <p>Full name and college roll number</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-index">02</span>
+            <div>
+              <strong>Academic Details</strong>
+              <p>Department and current year of study</p>
+            </div>
+          </li>
+          <li>
+            <span class="check-index">03</span>
+            <div>
+              <strong>Contact Information</strong>
+              <p>Valid email address, gender, and 10-digit phone number</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-divider">
+      <div class="feature-grid">
+        <article class="feature-item">
+          <h3>Flask Routing</h3>
+          <p>Clean GET and POST routes connecting the homepage, registration form, result view, and project overview.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Input Validation</h3>
+          <p>Friendly server-side checks prevent blank submissions, malformed emails, missing roll numbers, and invalid phone digits.</p>
+        </article>
+        <article class="feature-item">
+          <h3>Instant Summary</h3>
+          <p>After submitting valid details, students are redirected to a clean confirmation page with all entered records.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student Registration System · First-Year B.Tech CSE Mini Project</p>
+      <p>Built with Python, Flask, HTML5, CSS3 &amp; Jinja2</p>
+    </div>
+  </footer>
+</body>
+</html>

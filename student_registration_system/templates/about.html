@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Student Registration System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand">Student Registration</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        {% if has_result %}
+        <a href="{{ url_for('result') }}">Result</a>
+        {% endif %}
+        <a href="{{ url_for('about') }}" class="active">About</a>
+      </nav>
+      <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Register Now</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container page-main">
+    <div class="page-intro">
+      <p class="eyebrow">Project Documentation</p>
+      <h1 class="page-title">About This Project</h1>
+      <p class="page-subtitle">
+        Designed as a first-year B.Tech Computer Science &amp; Engineering mini project to
+        demonstrate how a Python Flask backend connects with HTML forms, Jinja2 templates,
+        and responsive CSS styling.
+      </p>
+    </div>
+
+    <section class="about-grid">
+      <article class="panel">
+        <h2 class="card-heading">Project Purpose</h2>
+        <p class="body-copy">
+          The Student Registration System provides a straightforward digital workflow for
+          collecting student identity, academic department, year of study, gender, and
+          contact information. It validates every field on the server before showing a
+          clean confirmation page.
+        </p>
+        <p class="body-copy">
+          To keep the codebase approachable for beginners, records are stored in Python
+          memory without requiring a database server or login authentication.
+        </p>
+      </article>
+
+      <article class="panel">
+        <h2 class="card-heading">Technologies Used</h2>
+        <ul class="plain-list">
+          <li><strong>Python 3:</strong> Core server-side programming language and regex validation.</li>
+          <li><strong>Flask:</strong> Lightweight web framework for routing and HTTP form handling.</li>
+          <li><strong>HTML5:</strong> Semantic page layout and structured registration form controls.</li>
+          <li><strong>CSS3:</strong> Responsive dark navy and blue interface without external frameworks.</li>
+          <li><strong>Jinja2:</strong> Server-side templating for dynamic errors and result pages.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <h2 class="card-heading">Application Routes</h2>
+      <div class="table-scroll">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Method</th>
+              <th>Function</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-text">/</td>
+              <td class="mono-text">GET</td>
+              <td class="mono-text">home()</td>
+              <td>Displays the welcome homepage and navigation links.</td>
+            </tr>
+            <tr>
+              <td class="mono-text">/register</td>
+              <td class="mono-text">GET</td>
+              <td class="mono-text">register()</td>
+              <td>Shows the blank student registration form.</td>
+            </tr>
+            <tr>
+              <td class="mono-text">/register</td>
+              <td class="mono-text">POST</td>
+              <td class="mono-text">register()</td>
+              <td>Reads form input via <code>request.form</code>, validates fields, and stores valid data.</td>
+            </tr>
+            <tr>
+              <td class="mono-text">/result</td>
+              <td class="mono-text">GET</td>
+              <td class="mono-text">result()</td>
+              <td>Displays the latest submitted student registration summary.</td>
+            </tr>
+            <tr>
+              <td class="mono-text">/about</td>
+              <td class="mono-text">GET</td>
+              <td class="mono-text">about()</td>
+              <td>Shows project purpose, technologies, and route overview.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Try Registration Form</a>
+      <a href="{{ url_for('home') }}" class="btn btn-secondary">Return to Homepage</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student Registration System · First-Year B.Tech CSE Mini Project</p>
+      <p>Built with Python, Flask, HTML5, CSS3 &amp; Jinja2</p>
+    </div>
+  </footer>
+</body>
+</html>

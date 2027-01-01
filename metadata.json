@@ -1,0 +1,6 @@
+{
+  "name": "Student Registration System",
+  "description": "A beginner-friendly Python Flask mini project with a live dark navy web portal, form validation, in-memory storage, and downloadable project files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

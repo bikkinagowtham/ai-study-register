@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register · Student Registration System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}" class="brand">Student Registration</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('register') }}" class="active">Register</a>
+        {% if has_result %}
+        <a href="{{ url_for('result') }}">Result</a>
+        {% endif %}
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+      <a href="{{ url_for('home') }}" class="btn btn-secondary btn-sm">Back Home</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container page-main narrow">
+    <div class="page-intro">
+      <p class="eyebrow">Academic Enrollment Form</p>
+      <h1 class="page-title">Student Registration</h1>
+      <p class="page-subtitle">
+        Fill in all required fields below. Your submission is validated on the Flask server
+        and stored in memory for this demonstration session.
+      </p>
+    </div>
+
+    {% if errors %}
+    <div class="alert alert-error" role="alert">
+      <strong>Please fix {{ errors | length }} error{{ 's' if errors | length > 1 else '' }} before submitting:</strong>
+      <ul>
+        {% for message in errors.values() %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <!-- novalidate lets Flask server-side validation display friendly messages consistently -->
+    <form method="POST" action="{{ url_for('register') }}" class="panel form-panel" novalidate>
+      <div class="form-grid">
+        <!-- Student Full Name -->
+        <div class="form-group">
+          <label for="full_name">Student Full Name <span class="req">*</span></label>
+          <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            value="{{ form_data.get('full_name', '') }}"
+            placeholder="e.g., Aarav Sharma"
+            class="{{ 'input-error' if errors.get('full_name') else '' }}"
+            required
+          />
+          {% if errors.get('full_name') %}
+          <p class="field-error">{{ errors.get('full_name') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Roll Number -->
+        <div class="form-group">
+          <label for="roll_number">Roll Number <span class="req">*</span></label>
+          <input
+            type="text"
+            id="roll_number"
+            name="roll_number"
+            value="{{ form_data.get('roll_number', '') }}"
+            placeholder="e.g., 25CS1042"
+            class="mono-input {{ 'input-error' if errors.get('roll_number') else '' }}"
+            required
+          />
+          {% if errors.get('roll_number') %}
+          <p class="field-error">{{ errors.get('roll_number') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ form_data.get('email', '') }}"
+            placeholder="student@college.edu"
+            class="{{ 'input-error' if errors.get('email') else '' }}"
+            required
+          />
+          {% if errors.get('email') %}
+          <p class="field-error">{{ errors.get('email') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            value="{{ form_data.get('phone', '') }}"
+            placeholder="10-digit mobile number"
+            maxlength="14"
+            class="mono-input {{ 'input-error' if errors.get('phone') else '' }}"
+            required
+          />
+          {% if errors.get('phone') %}
+          <p class="field-error">{{ errors.get('phone') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Department -->
+        <div class="form-group form-group-full">
+          <label for="department">Department <span class="req">*</span></label>
+          <select
+            id="department"
+            name="department"
+            class="{{ 'input-error' if errors.get('department') else '' }}"
+            required
+          >
+            <option value="">-- Select your department --</option>
+            {% for dept in departments %}
+            <option value="{{ dept }}" {{ 'selected' if form_data.get('department') == dept else '' }}>
+              {{ dept }}
+            </option>
+            {% endfor %}
+          </select>
+          {% if errors.get('department') %}
+          <p class="field-error">{{ errors.get('department') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Year of Study -->
+        <div class="form-group">
+          <label for="year_of_study">Year of Study <span class="req">*</span></label>
+          <select
+            id="year_of_study"
+            name="year_of_study"
+            class="{{ 'input-error' if errors.get('year_of_study') else '' }}"
+            required
+          >
+            <option value="">-- Select year --</option>
+            {% for year in years_of_study %}
+            <option value="{{ year }}" {{ 'selected' if form_data.get('year_of_study') == year else '' }}>
+              {{ year }}
+            </option>
+            {% endfor %}
+          </select>
+          {% if errors.get('year_of_study') %}
+          <p class="field-error">{{ errors.get('year_of_study') }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+          <label for="gender">Gender <span class="req">*</span></label>
+          <select
+            id="gender"
+            name="gender"
+            class="{{ 'input-error' if errors.get('gender') else '' }}"
+            required
+          >
+            <option value="">-- Select gender --</option>
+            {% for g in genders %}
+            <option value="{{ g }}" {{ 'selected' if form_data.get('gender') == g else '' }}>
+              {{ g }}
+            </option>
+            {% endfor %}
+          </select>
+          {% if errors.get('gender') %}
+          <p class="field-error">{{ errors.get('gender') }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Submit Registration</button>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student Registration System · First-Year B.Tech CSE Mini Project</p>
+      <p>Built with Python, Flask, HTML5, CSS3 &amp; Jinja2</p>
+    </div>
+  </footer>
+</body>
+</html>
